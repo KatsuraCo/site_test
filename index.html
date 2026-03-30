@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>magazinkin.ru | Инженерная сантехника и монтаж</title>
+  <meta name="description" content="Официальные поставки инженерной сантехники, котлов Titan, систем защиты от протечек и профессиональный монтаж.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="header-shell">
+      <a class="logo" href="#top" aria-label="magazinkin.ru">
+        <span class="logo-mark">magazinkin.ru</span>
+        <span class="logo-note">инженерная сантехника и монтаж</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="#boilers">Котлы Titan</a>
+        <a href="#gidrolock">Гидролоки</a>
+        <a href="#services">Услуги</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#about">О нас</a>
+      </nav>
+
+      <div class="header-contact">
+        <span>Пн-Вс 09:00-20:00</span>
+        <a href="tel:+79150643237">+7 915 064 32 37</a>
+        <a href="#" class="telegram-btn">Telegram</a>
+      </div>
+
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#boilers">Котлы Titan</a>
+      <a href="#gidrolock">Гидролоки</a>
+      <a href="#services">Услуги</a>
+      <a href="#advantages">Преимущества</a>
+      <a href="#about">О нас</a>
+      <a href="tel:+79150643237">Позвонить</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero visible">
+      <div class="hero-copy">
+        <span class="hero-badge">Официальные поставки и монтаж</span>
+        <h1>Инженерная сантехника без подделок и лишних рисков</h1>
+        <p>
+          Подбираем оборудование, комплектуем объекты, поставляем котлы Titan и системы защиты от протечек Gidrolock,
+          а также профессионально выполняем монтаж водоснабжения.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="tel:+79150643237">Позвонить</a>
+          <a class="btn btn-secondary" href="#services">Наши услуги</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="boilers">
+      <div class="section-heading">
+        <span class="section-label">Котлы</span>
+        <h2>Котлы Titan</h2>
+        <p>Высокоэффективное оборудование для отопления и горячего водоснабжения.</code>.</p>
+      </div>
+
+      <div class="product-showcase">
+        <div class="product-sidebar">
+          <div class="filter-group">
+            <div class="filter-group__title">Тип котла</div>
+            <div class="switches switches--stacked" id="typeSwitch"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-group__title">Модель</div>
+            <div class="switches switches--grid" id="modelSwitch"></div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-media">
+            <div class="image-frame">
+              <img id="boilerImage" src="" alt="Котел Titan">
+            </div>
+            <div class="carousel" id="boilerCarousel"></div>
+          </div>
+
+          <div class="product-info">
+            <span class="product-label">Официальная поставка</span>
+            <h3 id="boilerTitle"></h3>
+            <div class="price" id="boilerPrice"></div>
+            <p class="product-description" id="boilerDesc"></p>
+            <ul class="feature-list" id="boilerSpecs"></ul>
+
+            <ul class="status-list" id="boilerStatusList">
+              <li><span id="boilerAvailability"></span></li>
+              <li><span id="boilerWarranty"></span></li>
+              <li><span id="boilerDelivery"></span></li>
+            </ul>
+
+            <button class="specs-toggle" id="boilerSpecsToggle" type="button" aria-expanded="false" aria-controls="boilerSpecsPanel">
+              Показать характеристики
+            </button>
+            <div class="specs-panel" id="boilerSpecsPanel" hidden>
+              <ul class="feature-list feature-list--details" id="boilerCharacteristics"></ul>
+            </div>
+
+            <div class="product-actions">
+              <a class="btn btn-secondary btn-inline" id="boilerCertificate" href="#" target="_blank" rel="noopener">Показать сертификат</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="delivery-calc">
+
+      <div class="delivery-calculator delivery-calculator--section">
+        <div class="delivery-calculator__head">
+          <div>
+            <h4>Калькулятор доставки</h4>
+            <p>Используйте ползунок, чтобы быстро оценить стандартную стоимость доставки по удаленности объекта.</p>
+          </div>
+          <strong id="deliveryPrice">1 000 ₽</strong>
+        </div>
+        <label class="delivery-calculator__label" for="deliveryRange">
+          Удаленность от МКАД: <span id="deliveryKm">0 км</span>
+        </label>
+        <input class="delivery-calculator__range" id="deliveryRange" type="range" min="0" max="60" step="1" value="0">
+        <div class="delivery-calculator__note">Стандартный расчет: 1 000 ₽ + 40 ₽ за каждый км.</div>
+      </div>
+    </section>
+
+    <section id="gidrolock">
+      <div class="section-heading">
+        <span class="section-label">Защита от протечек</span>
+        <h2>Гидролоки</h2>
+        <p>Подбор решений для квартир, домов и технических помещений с понятной подачей по каждой линейке.</p>
+      </div>
+
+      <div class="product-showcase product-showcase--single">
+        <div class="product-sidebar">
+          <div class="switches" id="gidroSwitch"></div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-media">
+            <div class="image-frame">
+              <img id="gidroImage" src="" alt="Система защиты от протечек">
+            </div>
+            <div class="carousel" id="gidroCarousel"></div>
+          </div>
+
+          <div class="product-info">
+            <span class="product-label">Проверенные решения</span>
+            <h3 id="gidroTitle"></h3>
+            <p class="product-description" id="gidroDesc"></p>
+            <ul class="feature-list" id="gidroSpecs"></ul>
+
+            <ul class="status-list" id="gidroStatusList">
+              <li><span id="gidroAvailability"></span></li>
+              <li><span id="gidroWarranty"></span></li>
+              <li><span id="gidroDelivery"></span></li>
+            </ul>
+
+            <button class="specs-toggle" id="gidroSpecsToggle" type="button" aria-expanded="false" aria-controls="gidroSpecsPanel">
+              Показать характеристики
+            </button>
+            <div class="specs-panel" id="gidroSpecsPanel" hidden>
+              <ul class="feature-list feature-list--details" id="gidroCharacteristics"></ul>
+            </div>
+
+            <div class="product-actions">
+              <a class="btn btn-secondary btn-inline" id="gidroCertificate" href="#" target="_blank" rel="noopener">Показать сертификат</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-heading">
+        <span class="section-label">Услуги</span>
+        <h2>Что мы делаем</h2>
+      </div>
+
+      <div class="cards-grid cards-grid--services">
+        <article class="service-card">
+          <img class="service-card__image" src="img/vodo_montaj.jpg" alt="Монтаж водоснабжения">
+          <div class="service-card__content">
+            <h3>Монтаж водоснабжения</h3>
+            <p>Выполняем монтаж и переустройство систем водоснабжения с аккуратной сборкой узлов и понятной логикой обслуживания.</p>
+            <ul class="card-list">
+              <li>Разводка холодной и горячей воды</li>
+              <li>Монтаж коллекторов, фильтров, редукторов и запорной арматуры</li>
+              <li>Сборка узлов ввода и подключение сантехнических приборов</li>
+              <li>Проверка герметичности и подготовка системы к эксплуатации</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <img class="service-card__image" src="img/complect_object.png" alt="Комплектация объектов инженерной сантехникой">
+          <div class="service-card__content">
+            <h3>Комплектация объектов по инженерной сантехнике</h3>
+            <p>Подбираем и поставляем оборудование под задачу объекта, чтобы заказчик не тратил время на разрозненные закупки и совместимость позиций.</p>
+            <ul class="card-list">
+              <li>Подбор оборудования и комплектующих по спецификации</li>
+              <li>Сборка поставки для квартир, домов и коммерческих объектов</li>
+              <li>Замена недоступных позиций на корректные аналоги</li>
+              <li>Поставка как наборов целиком, так и отдельных комплектующих</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="advantages">
+      <div class="section-heading">
+        <span class="section-label">Почему мы</span>
+        <h2>Преимущества в сравнении с обычными продавцами</h2>
+      </div>
+
+      <div class="cards-grid">
+        <article class="adv-card">
+          <div class="adv-card__icon" aria-hidden="true">
+            <p style="color: #1e40af; font-size: 24px; margin: 10px 0;">&#10003; </p>
+          </div>
+          <h3>Только оригинальная продукция</h3>
+          <p>Работаем с проверенными поставщиками и не подменяем позиции сомнительными аналогами или подделками.</p>
+        </article>
+
+        <article class="adv-card">
+          <div class="adv-card__icon" aria-hidden="true">
+            <p style="color: #1e40af; font-size: 24px; margin: 10px 0;">&#9733; </p>
+          </div>
+          <h3>Гарантия на оборудование</h3>
+          <p>По товарам сохраняется гарантийная поддержка, а по монтажу можно рассчитывать на ответственное сопровождение.</p>
+        </article>
+
+        <article class="adv-card">
+          <div class="adv-card__icon" aria-hidden="true">
+            <p style="color: #1e40af; font-size: 24px; margin: 10px 0;">&#10148;</p>
+          </div>
+          <h3>Доставка и удобная комплектация</h3>
+          <p>Организуем поставку на объект и формируем заказ так, чтобы не пришлось собирать систему по частям у разных продавцов.</p>
+        </article>
+
+        <article class="adv-card">
+          <div class="adv-card__icon" aria-hidden="true">
+            <p style="color: #1e40af; font-size: 24px; margin: 10px 0;">&#9881; </p>
+          </div>
+          <h3>Можно купить отдельные комплектующие</h3>
+          <p>Если нужен не весь набор, а только конкретный элемент системы, помогаем подобрать и поставить нужную позицию отдельно.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="promo" class="promo-section is-hidden" aria-hidden="true">
+      <div class="section-heading">
+        <span class="section-label">Акции</span>
+        <h2>Спецпредложения</h2>
+        <p>Блок оформлен и скрыт. Чтобы показать его, уберите класс <code>is-hidden</code> у секции <code>#promo</code> в <code>index.html</code>.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="promo-card">
+          <span class="promo-card__tag">Сезонное предложение</span>
+          <h3>Акция 1</h3>
+          <p>Здесь можно разместить условия скидки, подарок к заказу или предложение на монтаж.</p>
+        </article>
+        <article class="promo-card">
+          <span class="promo-card__tag">Комплектация объекта</span>
+          <h3>Акция 2</h3>
+          <p>Подойдет под временные предложения на наборы, доставку, запуск системы или дополнительное оборудование.</p>
+        </article>
+        <article class="promo-card">
+          <span class="promo-card__tag">Для новых клиентов</span>
+          <h3>Акция 3</h3>
+          <p>Можно использовать под вводную скидку, бонус на повторный заказ или пакетное предложение.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-heading">
+        <span class="section-label">О нас</span>
+        <h2>Поставляем оборудование и профессионально занимаемся монтажом</h2>
+      </div>
+
+      <div class="about-card">
+        <p>
+          <strong>magazinkin.ru</strong> — официальный поставщик сантехнического и инженерного оборудования для частных и коммерческих объектов.
+          Мы работаем не только как продавцы, но и как практики: понимаем, как выбранные комплектующие ведут себя на монтаже, в обслуживании и в дальнейшей эксплуатации.
+        </p>
+        <p>
+          Помогаем подобрать корректные решения под задачу, комплектуем объекты по инженерной сантехнике, поставляем отдельные комплектующие и профессионально выполняем монтаж.
+          Такой подход снижает количество ошибок при закупке и упрощает дальнейшую работу системы на объекте.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div class="fab">
+    <div class="fab-menu" id="fabMenu">
+      <a class="fab-link fab-link--telegram" href="#" aria-label="Telegram">
+        <img src="img/telegram-svgrepo-com.svg" alt="">
+      </a>
+      <a class="fab-link fab-link--whatsapp" href="#" aria-label="WhatsApp">
+        <img src="img/whatsapp-svgrepo-com.svg" alt="">
+      </a>
+      <a class="fab-link fab-link--phone" href="tel:+79150643237" aria-label="Позвонить">
+        <img src="img/phone-svgrepo-com.svg" alt="">
+      </a>
+    </div>
+
+    <button class="fab-main" id="fabToggle" type="button" aria-expanded="false" aria-controls="fabMenu" aria-label="Открыть контакты">
+      <span class="fab-main__icon" aria-hidden="true"></span>
+      <span class="fab-main__text">Связь</span>
+    </button>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__brand">magazinkin.ru</div>
+    <div class="site-footer__meta">
+      <span>Инженерная сантехника, комплектация и монтаж</span>
+      <span>Пн-Вс 09:00-20:00</span>
+      <a href="tel:+79150643237">+7 915 064 32 37</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
